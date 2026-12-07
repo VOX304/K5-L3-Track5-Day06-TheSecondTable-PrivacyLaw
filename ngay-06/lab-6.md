@@ -1,35 +1,36 @@
-# Lab 6 · Ghi kết quả · Nhóm …
+# Lab 6 · Ghi kết quả · Nhóm TheSecondTable
 
 > Ghi đúng kết quả máy in ra. Mỗi "…" phải được thay trước khi chạy `python3 -m labkit`.
 
 ## Chu trình 1 · Cơ sở pháp lý
 
-- Việc nhóm cãi nhau lâu nhất (mã H…), và kết luận sau khi chữa: …
-- Một việc cùng dữ liệu nhưng khác mục đích thì khác kết luận (nêu cặp mã): …
-- Màn hình đồng ý duy nhất hợp lệ, và điều kiện hỏng của màn hình C: …
+- Việc nhóm cãi nhau lâu nhất (mã H7), và kết luận sau khi chữa: **`H7`** ("Dùng số chuyến đã gộp theo quận, không còn từng người, để điều phối xe") — tranh luận ở chỗ theo khoản 1 Điều 2 Luật 91/2025/QH15, dữ liệu đã khử nhận dạng thực sự không còn là dữ liệu cá nhân, trong khi `kiem_co_so.py` không có mã riêng cho dữ liệu ngoài phạm vi DLCN khi chọn `DUOC`. Kết luận: **`DUOC`**, dùng mã quy ước **`LUAT_KHAC`** (khớp `ngay-06/co-so-phap-ly.csv`) kèm giải thích rõ đây là dữ liệu đã ẩn danh hóa hoàn toàn theo quận (cần bảo đảm ngưỡng gộp tối thiểu chống tái định danh).
+- Một việc cùng dữ liệu nhưng khác mục đích thì khác kết luận (nêu cặp mã): Cặp **`H1` và `H5`** (cũng như **`H1` và `H2`**): cùng dùng dữ liệu vị trí/lịch sử chuyến, ở `H1` dùng để ghép tài xế và tính cước thì **`DUOC`** (`THOA_THUAN`, Luật 91/2025 điểm d khoản 1 Điều 19), nhưng ở `H2` dùng để gửi SMS khuyến mãi khi chưa có đồng ý thì **`KHONG`** (Điều 9 và Điều 28) và ở `H5` bán cho công ty bảo hiểm để định giá phí xe thì **`KHONG`** (hành vi mua bán DLCN bị nghiêm cấm theo khoản 6 Điều 7 Luật 91/2025/QH15).
+- Màn hình đồng ý duy nhất hợp lệ, và điều kiện hỏng của màn hình C: Màn hình duy nhất hợp lệ là **Màn hình B** (đạt cả 5 điều kiện Luật 91 Điều 9–10 và NĐ 356 Điều 6). **Màn hình C** hỏng điều kiện **`tu_nguyen`** vì bấm "Để sau" sẽ khóa trạng thái nhận chuyến khiến tài xế không nhận được cuốc nào (mất nguồn thu nhập) cho tới khi buộc phải đồng ý.
 
 ## Chu trình 2 · Yêu cầu của chủ thể
 
 | Yêu cầu | Hạn thực hiện máy tính | Tình trạng máy in | Nhóm có đồng ý không |
 |---|---|---|---|
-| Y02 (xóa) | … | … | … |
-| Y05 (phản đối dùng để huấn luyện) | … | … | … |
-| Y06 (rút đồng ý tiếp thị) | … | … | … |
-| Y08 (xóa) | … | … | … |
+| Y02 (xóa) | 05/12 (30 ngày) | phản hồi trễ 3 ngày | Có — hạn phản hồi 09/11 nhưng thực tế 12/11 mới phản hồi (trễ 3 ngày, rủi ro phạt NĐ 330/2026 Điều 44); đã hoàn thành 04/12 kịp hạn 30 ngày nhưng phải bảo đảm xóa đủ 9 hệ thống kể cả `file_excel_doi_tac` và chỉ giữ `he_thong_ke_toan` theo luật. |
+| Y05 (phản đối dùng để huấn luyện) | 12/12 (15 ngày) | phản hồi trễ 1 ngày; CHƯA XONG · còn 4 ngày | Có — phản hồi 02/12 trễ 1 ngày so với hạn 01/12; cần loại ngay khách `K144` khỏi cả `tap_huan_luyen_goi_y` và luồng chụp quý của `kho_phan_tich` trước 12/12. |
+| Y06 (rút đồng ý tiếp thị) | 23/12 (20 ngày) | CHƯA PHẢN HỒI · TRỄ; CHƯA XONG · còn 15 ngày | Có — hạn phản hồi 07/12 đã quá tính đến 08/12; phải phản hồi khẩn và tắt tiếp thị trên cả 4 hệ thống (`crm_cskh`, `cong_cu_sms`, `kho_phan_tich`, `danh_sach_quang_cao`) trước 23/12. |
+| Y08 (xóa) | 30/12 (30 ngày) | CHƯA XONG · còn 22 ngày | Có — đã phản hồi đúng hạn 01/12; cần gửi lệnh xóa sớm tới các bên ngoài (`cong_cu_sms`, `danh_sach_quang_cao`, `sao_luu`, `file_excel_doi_tac`) và tách cách ly `he_thong_ke_toan` trước 30/12. |
 
-- Bản sao mà lineage cho thấy nhưng bản đồ ban đầu không có: …
-- Khách Y02 đòi xóa, hệ thống nào phải giữ lại và vì sao: …
+- Bản sao mà lineage cho thấy nhưng bản đồ ban đầu không có: **`file_excel_doi_tac`** (cạnh `kho_phan_tich → file_excel_doi_tac` trong `du-lieu/lineage.csv`, do một nhân viên tự xuất Excel gửi đối tác bảo hiểm tháng 9/2026 không có cơ sở pháp lý `KHONG_CO`). Nhóm đã bổ sung `file_excel_doi_tac` vào `ngay-06/ban-do-muc-dich.csv` để mọi yêu cầu xóa/xem không bỏ sót, đồng thời kiến nghị điều tra sự cố và yêu cầu đối tác xóa vĩnh viễn ngay.
+- Khách Y02 đòi xóa, hệ thống nào phải giữ lại và vì sao: **`he_thong_ke_toan`** (hóa đơn điện tử và chứng từ thanh toán) phải giữ lại theo **Nghị định 174/2016/NĐ-CP, Điều 13** và **Luật Kế toán 88/2015/QH13, Điều 41** (thời hạn tối thiểu 10 năm). CaseCo phải ngừng sử dụng dữ liệu này cho mọi mục đích khác ngoài nghĩa vụ kế toán–thuế, còn toàn bộ 9 hệ thống kia (`app_dat_xe`, `crm_cskh`, `cong_cu_sms`, `kho_phan_tich`, `danh_sach_quang_cao`, `ghi_am_tong_dai`, `tap_huan_luyen_goi_y`, `sao_luu`, `file_excel_doi_tac`) phải xử lý xóa theo yêu cầu.
 
 ## Chu trình 3 · k-ẩn danh
 
-- Quy tắc khái quát cho bảng 12 dòng, k và l máy in: …
-- Nhóm nào vẫn lộ dù đã 3-ẩn danh, vì sao: …
-- (Mở rộng, nếu làm) quy tắc cho tập 300 chuyến, k, l, tỷ lệ dòng bị bỏ: …
+- Quy tắc khái quát cho bảng 12 dòng, k và l máy in: `tuoi: {"khoang": 10}`, `quan: "giu"`, `gioi_tinh: "giu"`, `bo_nhom_nho: false` → máy in **Tập `du-lieu/bang-12.csv`: 12 dòng · 4 nhóm · k = 3 · l = 1 · bỏ 0 dòng (0.0%) → ĐẠT** (`ket-qua/cong-bo-12.csv`).
+- Nhóm nào vẫn lộ dù đã 3-ẩn danh, vì sao: Nhóm **`30–39 · Quận 3 · Nữ`** (3 người tuổi 36, 33, 39) vẫn bị lộ vì **`l = 1`** — cả 3 người trong nhóm đều đi cùng một điểm đến nhạy cảm là **`Bệnh viện Ung bướu`** (tấn công đồng nhất / homogeneity attack: chỉ cần biết một phụ nữ 30–39 tuổi sống tại Quận 3 có mặt trong bảng là biết chắc 100% người đó đến Bệnh viện Ung bướu).
+- (Mở rộng, nếu làm) quy tắc cho tập 300 chuyến, k, l, tỷ lệ dòng bị bỏ: Đã kiểm thử tập `du-lieu/chuyen-di-cong-bo.csv` (mục tiêu `k ≥ 5, l ≥ 2, bỏ ≤ 5%`): quy tắc `tuoi: {"khoang": 15, "tren": 45}`, `quan: {"vung": true}`, `gioi_tinh: "bo"`, `bo_nhom_nho: true` đạt **13 nhóm · k = 6 · l = 3 · bỏ 1 dòng (0.3%)** (phương án giữ khoảng 10 năm `tuoi: {"khoang": 10, "tren": 40}`, `quan: {"vung": true}`, `gioi_tinh: "bo"` đạt **14 nhóm · k = 6 · l = 4 · bỏ 13 dòng (4.3%)**).
 
 ## Lab 6 · DPIA
 
-- Số chặng ra nước ngoài máy tìm được: … · số trường thu thừa: …
-- Rủi ro còn lại cao nhất sau biện pháp: … · kết luận trong `dpia.md`: …
-- Câu hỏi nhóm muốn gửi Pháp chế: …
+- Số chặng ra nước ngoài máy tìm được: **3 chặng** (`kho_tai_xe → facecheck_sg`, `kho_tai_xe → sao_luu_cloud_sg`, `app_tai_xe → sdk_phan_tich_ngoai`) · số trường thu thừa: **2 trường** (`danh_ba_dien_thoai`, `danh_sach_ung_dung`).
+- Rủi ro còn lại cao nhất sau biện pháp: **4** (`R3 · QUYET_DINH_TU_DONG`, điểm 2 × 2 = 4; riêng `R1 · LO_LOT` và `R4 · CHUYEN_NUOC_NGOAI` còn điểm 1 × 3 = 3 do mức hại dữ liệu sinh trắc học không thể giảm xuống dưới 3) · kết luận trong `dpia.md`: **`CHAP_NHAN_CO_DIEU_KIEN`** (dừng vĩnh viễn 2 mục đích không có cơ sở `P4` kỷ luật từ SafeScore và `P5` FaceCheck cải thiện mô hình; chỉ go-live phần còn lại sau khi hoàn tất đủ 6 điều kiện bắt buộc).
+- Câu hỏi nhóm muốn gửi Pháp chế: (1) Việc dựa vào `THOA_THUAN` (Luật 91/2025 Điều 19 khoản 1 điểm d) cho xác thực khuôn mặt theo rủi ro đối với tài xế có cần cơ chế xác thực thay thế không sinh trắc bắt buộc không? (2) CaseCo là Bên kiểm soát xử lý dữ liệu sinh trắc/vị trí nhạy cảm quy mô lớn nên **không được miễn DPIA** theo Nghị định 356 Điều 41 dù FaceCheck là startup dưới 5 năm; đồng thời cần Pháp chế thẩm định bổ sung yêu cầu của **Luật Trí tuệ nhân tạo 134/2025** trước khi chạy FaceCheck/SafeScore? (3) Sự cố nhân viên tự xuất `file_excel_doi_tac` tháng 9/2026 gửi đối tác bảo hiểm có bắt buộc thông báo vi phạm Mẫu số 08 tới Cục A05 không?
+- Ghi chú nguồn trợ lý AI (theo `RULES.md`): Chu trình 1 (`co-so-phap-ly.csv`, `dong-y.csv`) do `@thangdktd` hoàn thiện; Antigravity AI hỗ trợ đối chiếu các điều luật gốc (Luật 91/2025/QH15 Điều 2, 3, 7, 9, 10, 19, 20, 21; Nghị định 356/2025/NĐ-CP Điều 4, 5, 6, 18, 19, 28, 29, 41), tổng hợp cấu trúc DPIA và chạy kiểm tra script cho các phần còn lại; nhóm rà soát lại toàn bộ kết luận pháp lý, rủi ro và điều kiện trước khi nộp.
 
-**Kết luận:** …
+**Kết luận:** Nhận định *"Người dùng đã bấm Đồng ý thì công ty làm gì cũng được"* là **sai hoàn toàn**. Sự đồng ý chỉ hợp lệ khi thỏa đủ năm điều kiện (tự nguyện, từng mục đích, biết rõ, khẳng định, rút được — Luật 91/2025 Điều 9–10 và NĐ 356 Điều 6) và chỉ phủ đúng mục đích đã nêu; mọi xử lý dữ liệu phải đứng trên cơ sở pháp lý đúng (Điều 9 hoặc Điều 19), có bản đồ mục đích + lineage đầy đủ để trả lời quyền chủ thể đúng hạn (NĐ 356 Điều 5), và được thẩm định bằng DPIA trung thực — sẵn sàng **dừng** những mục đích không có cơ sở (`P4`, `P5`) và đặt điều kiện kỹ thuật–pháp lý cứng trước khi đưa tính năng vào vận hành.
