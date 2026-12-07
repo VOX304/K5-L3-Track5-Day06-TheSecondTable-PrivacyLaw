@@ -1,13 +1,13 @@
 {
-  "_ghi_chu": "Sửa phần 'cot' tới khi đạt mục tiêu. Bảng 12 dòng: k ≥ 3. Phần mở rộng (đổi 'tap' thành \"300\", k = 5, l = 2): bỏ không quá 5% số dòng.",
-  "tap": "12",
-  "k": 3,
-  "l": 1,
+  "_ghi_chu": "Bo tuoi, khai quat quan thanh vung, giu gioi tinh, bo nhom nho.",
+  "tap": "300",
+  "k": 5,
+  "l": 2,
   "cot": {
-    "tuoi": "giu",
-    "quan": "giu",
+    "tuoi": "bo",
+    "quan": {"vung": true},
     "gioi_tinh": "giu"
   },
-  "bo_nhom_nho": false,
+  "bo_nhom_nho": true,
   "bo_toi_da": 0.05
 }
