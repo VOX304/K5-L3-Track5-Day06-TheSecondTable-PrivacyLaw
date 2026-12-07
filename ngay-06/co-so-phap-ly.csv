@@ -1,9 +1,9 @@
 ma,hoat_dong,ket_luan,co_so,nguyen_tac,ly_do
-H1,"Dùng vị trí đón, trả để ghép tài xế và tính cước",,,,
-H2,Gửi SMS khuyến mãi theo lịch sử chuyến cho khách chưa bật ô “nhận tiếp thị”,,,,
-H3,"Đọc danh bạ của khách để gợi ý “mời bạn bè”, ô cho phép bật sẵn",,,,
-H4,Cung cấp hành trình một chuyến cho cơ quan điều tra theo văn bản yêu cầu,,,,
-H5,Bán lịch sử chuyến cho công ty bảo hiểm để họ định giá phí xe,,,,
-H6,"Giữ ảnh khuôn mặt tài xế vô thời hạn sau khi tài xế nghỉ, “phòng khi cần”",,,,
-H7,"Dùng số chuyến đã gộp theo quận, không còn từng người, để điều phối xe",,,,
-H8,Khách bấm SOS: gửi vị trí thời gian thực của chuyến cho người thân,,,,
+H1,"Dùng vị trí đón, trả để ghép tài xế và tính cước",DUOC,THOA_THUAN,DUNG_MUC_DICH;TOI_THIEU,"Dữ liệu vị trí cần thiết để thực hiện dịch vụ đặt xe đã thỏa thuận với khách hàng theo điểm d khoản 1 Điều 19."
+H2,Gửi SMS khuyến mãi theo lịch sử chuyến cho khách chưa bật ô “nhận tiếp thị”,KHONG,KHONG_CO,DUNG_MUC_DICH,"Tiếp thị là mục đích riêng chưa được khách hàng đồng ý theo Điều 9 và Điều 28."
+H3,"Đọc danh bạ của khách để gợi ý “mời bạn bè”, ô cho phép bật sẵn",KHONG,KHONG_CO,TOI_THIEU;DUNG_MUC_DICH,"Ô bật sẵn không chứng minh sự đồng ý hợp lệ. Việc đọc danh bạ còn liên quan đến dữ liệu cá nhân của người khác."
+H4,Cung cấp hành trình một chuyến cho cơ quan điều tra theo văn bản yêu cầu,DUOC,CO_QUAN_NHA_NUOC,TOI_THIEU;AN_TOAN;TRACH_NHIEM,"Được cung cấp theo điểm c khoản 1 Điều 19 nếu yêu cầu đúng thẩm quyền và chỉ cung cấp dữ liệu trong phạm vi cần thiết."
+H5,Bán lịch sử chuyến cho công ty bảo hiểm để họ định giá phí xe,KHONG,KHONG_CO,DUNG_MUC_DICH;TRACH_NHIEM,"Mua bán dữ liệu cá nhân bị nghiêm cấm theo khoản 6 Điều 7 trừ trường hợp luật quy định khác. Tình huống không nêu căn cứ ngoại lệ."
+H6,"Giữ ảnh khuôn mặt tài xế vô thời hạn sau khi tài xế nghỉ, “phòng khi cần”",KHONG,KHONG_CO,LUU_CO_THOI_HAN;TOI_THIEU,"Lưu giữ vô thời hạn khi không còn mục đích cụ thể vi phạm nguyên tắc giới hạn thời gian lưu trữ tại khoản 3 Điều 3."
+H7,"Dùng số chuyến đã gộp theo quận, không còn từng người, để điều phối xe",DUOC,LUAT_KHAC,DUNG_MUC_DICH;TOI_THIEU,"Theo khoản 1 Điều 2 dữ liệu đã khử nhận dạng thực sự không còn là dữ liệu cá nhân. LUAT_KHAC chỉ là mã quy ước do bài không có mã riêng cho trường hợp này."
+H8,Khách bấm SOS: gửi vị trí thời gian thực của chuyến cho người thân,DUOC,BAO_VE_TINH_MANG,DUNG_MUC_DICH;TOI_THIEU;AN_TOAN,"Được xử lý để bảo vệ tính mạng và sức khỏe trong tình huống cấp bách theo điểm a khoản 1 Điều 19. Chỉ chia sẻ vị trí cần thiết với người nhận phù hợp."
