@@ -8,49 +8,58 @@
 
 ## Vai trò
 
-Điền ở Ngày 5: chép bảng RACI nhóm làm ở Ngày 2 vào đây (bắt buộc cho Checkpoint 1). Ngày 12 rà lại.
+| Quyết định | TGĐ | CT HĐ | TK VH | TK TC | MKT | Steward | DPO | DE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Đổi hệ số cước theo tuyến |  |  | A | C | I | C |  | R |
+| Đổi đơn vị tiền hoặc cách tổng hợp doanh thu theo kênh |  | I | C | A | C | C |  | R |
+| Dùng số điện thoại hành khách cho SMS khuyến mãi |  | I | A |  | R | C | C | R |
+| Chia sẻ dữ liệu chuyến đi cho đối tác bên ngoài | I | A | C |  | R | C | C |  |
+| Mua công cụ catalog 2 tỷ đồng mỗi năm | A | C | I | C | I | R | C | C |
+
+TGĐ tổng giám đốc · CT HĐ chủ tịch hội đồng dữ liệu · TK VH, TK TC trưởng khối Vận hành, Tài chính · MKT trưởng Marketing · Steward steward của mảng · DE trưởng Data Engineering.
+
+[Nguồn RACI Ngày 2](https://github.com/VOX304/K5-L3-Track5-Day02-NhomFirstTable-GovernanceCouncil/blob/605b269db78335b199490a9eb603b65ad6903f15/ngay-02/lab-hoi-dong.md). 
+
+Ngày 12 rà lại.
 
 ## Glossary & catalog
 
-- Ai sở hữu chương trình catalog (chức danh): …
-- Baseline độ phủ "đủ cả ba" (owner, mô tả đã duyệt, dữ liệu cá nhân) trên các dòng catalog, ngày đo (lấy từ `python3 -m labkit`): …
-- Mục tiêu sau 90 ngày (số, hạn và một chỉ số chất lượng đi kèm): …
-- Quy tắc mô tả do AI viết: …
-- Luồng duyệt thuật ngữ (ai đề xuất, ai duyệt, trạng thái nào): …
-- Nhịp rà lại catalog và glossary: …
-- Chỉ số này có thể bị "làm đẹp" thế nào, và nhóm chặn bằng cách nào: …
+- **Ai sở hữu chương trình catalog (chức danh):** Chủ tịch hội đồng dữ liệu chịu trách nhiệm bảo trợ và phê duyệt chuẩn chung; Steward dữ liệu trưởng (Lead Data Steward) sở hữu vận hành hằng ngày của catalog và glossary.
+- **Baseline độ phủ "đủ cả ba" (owner, mô tả đã duyệt, dữ liệu cá nhân) trên các dòng catalog, ngày đo (lấy từ `python3 -m labkit`):** 8/11 dòng (72,7%) tại mốc cuối buổi Lab 3 ngày 02/12/2026 (3 bảng tài xế chưa điền owner), và nâng lên 11/11 dòng (100%) sau khi hoàn thiện golden record tài xế ngày 02/12/2026.
+- **Mục tiêu sau 90 ngày (số, hạn và một chỉ số chất lượng đi kèm):** Đạt 100% độ phủ "đủ cả ba" cho toàn bộ bộ dữ liệu thuộc nhóm CDE và báo cáo Ban điều hành (hạn 02/03/2027), đồng thời duy trì ít nhất 95% bảng trong nhóm này vượt qua kiểm tra lấy mẫu chất lượng mô tả định kỳ hằng quý (không sai đơn vị, không sai nguồn, không còn nhãn `[AI, chưa duyệt]`).
+- **Quy tắc mô tả do AI viết:** Mọi mô tả do AI soạn chưa qua người kiểm tra bắt buộc mở đầu bằng `[AI, chưa duyệt]` và không được tính vào chỉ số độ phủ; Steward của miền dữ liệu phải đọc, đối chiếu dữ liệu thực tế (đặc biệt đơn vị tiền tệ và quy tắc lọc), chỉnh sửa rồi mới bỏ tiền tố để nhận trách nhiệm. AI tuyệt đối không tự chọn owner, steward, cột dữ liệu cá nhân hay CDE, và không được đưa giá trị thật của cột chứa PII (họ tên, số điện thoại, tài khoản ngân hàng) vào prompt.
+- **Luồng duyệt thuật ngữ (ai đề xuất, ai duyệt, trạng thái nào):** Bất kỳ khối nghiệp vụ hoặc steward nào có thể tạo đề xuất ở trạng thái `Nháp` (`Draft`), gửi Steward miền rà soát ba thành phần (sự kiện, khoảng thời gian, hệ thống nguồn) sang trạng thái `Chờ duyệt` (`Pending Review`). Thuật ngữ dùng trong một khối do Trưởng khối sở hữu duyệt; thuật ngữ dùng chung nhiều khối do Chủ tịch hội đồng dữ liệu ký duyệt sang trạng thái `Đã duyệt` (`Approved`) kèm số phiên bản và ngày hiệu lực; thuật ngữ cũ chuyển sang `Ngừng dùng` (`Deprecated`) có ghi chú ánh xạ.
+- **Nhịp rà lại catalog và glossary:** Rà soát nhanh hằng tháng đối với các bảng phát sinh mới hoặc thay đổi schema/SQL (kèm chạy lại `scripts/lineage.py --ghi`); rà soát toàn diện hằng quý trước kỳ họp Hội đồng dữ liệu để kiểm tra owner còn đương nhiệm, mô tả khớp thực tế và thuật ngữ không bị lỗi thời.
+- **Chỉ số này có thể bị "làm đẹp" thế nào, và nhóm chặn bằng cách nào:** Độ phủ có thể bị làm đẹp bằng cách dùng AI sinh hàng loạt mô tả trôi chảy nhưng sai ngữ nghĩa (ví dụ ghi `so_tien` là VND trong khi có dòng `nghin_VND`), điền mô tả chung chung, hoặc gán đại một chức danh/IT làm owner để đủ số lượng. Nhóm chặn bằng 3 cơ chế: (1) chỉ tính mô tả đã bỏ nhãn `[AI, chưa duyệt]` có ghi nhận người duyệt; (2) tự động từ chối owner là phòng ban/IT/Data Engineering qua `labkit`; (3) kết hợp chỉ số chất lượng lấy mẫu ngẫu nhiên 10% bảng mỗi quý và đối chiếu trực tiếp với báo cáo thực tế.
+
+[Nguồn Charter Ngày 3](https://github.com/congcoderht/K5-L3-Track5-Day03-Nhom1B-MetadataCatalog/blob/86984f095cb6464756164179c5d21f82a90098c4/capstone/van-hanh/charter-v0.md)
 
 ## Lineage và chất lượng dữ liệu
 
-Điền ở Ngày 4 (chép từ fork Ngày 4).
+- Owner chương trình chất lượng dữ liệu: Chủ tịch hội đồng dữ liệu (đề xuất). Trưởng khối Vận hành và Trưởng khối Tài chính giữ trách nhiệm theo CDE.
+- Bộ 15 quy tắc của Day 04 cá nhân: giá cước (R01/R02/R07), trạng thái (R03/R04), mã tài xế (R05/R06), kênh (R08), số tiền (R10/R15), đơn vị (R09); 4 quy tắc hỗ trợ về thời điểm ghi nhận (R11), mã chuyến (R12), thời điểm kết thúc (R13/R14). [Thẻ quy tắc](https://github.com/thangdktd/K5-L3-Track5-Day04-NguyenHongThang-DataQuality/blob/ae7ccf3c6573161c58f98fc83a644be955b60f8c/capstone/chat-luong/quy-tac-cde.md)
+- Mức 1 khoanh vùng trong 2 giờ khi quyết định trọng yếu bị ảnh hưởng. Mức 2 trong 8 giờ nếu có thể cách ly. Mức 3 trong 24 giờ với bất thường ít tác động. Các mốc tính từ khi phát hiện và chờ nhóm duyệt. [SLA](https://github.com/thangdktd/K5-L3-Track5-Day04-NguyenHongThang-DataQuality/blob/ae7ccf3c6573161c58f98fc83a644be955b60f8c/capstone/chat-luong/sla.csv)
+- DQ-R03, DQ-R09 và DQ-R12 chặn đầu ra chịu ảnh hưởng do mất chuyến, sai đơn vị hoặc đếm trùng. DQ-R01 và DQ-R11 cảnh báo để rà cước thấp hoặc dữ liệu đến trễ. 10 quy tắc còn lại cách ly phạm vi có vấn đề (R02/R04/R05/R06/R07/R08/R10/R13/R14/R15).
+- Lineage cấp cột gồm 26 cạnh; ưu tiên cảnh báo thay đổi đơn vị thanh toán. Lỗi đi qua staging và tác động trực tiếp lên tổng VND dùng để chia ngân sách. [Lineage cột](https://github.com/thangdktd/K5-L3-Track5-Day04-NguyenHongThang-DataQuality/blob/ae7ccf3c6573161c58f98fc83a644be955b60f8c/capstone/chat-luong/lineage-cot.md)
+- Đề xuất báo trước 14 ngày khi đổi kiểu hoặc đơn vị. Hai owner miền duyệt tác động ở phần mình trước khi đổi. [Hợp đồng](https://github.com/thangdktd/K5-L3-Track5-Day04-NguyenHongThang-DataQuality/blob/ae7ccf3c6573161c58f98fc83a644be955b60f8c/capstone/chat-luong/hop-dong-chat-luong.md)
+- Ví dụ 1-10-100 cho đổi nhầm đơn vị HK02. Giả định 250.000 VND mỗi giờ công. Ràng buộc nguồn mất 1 giờ (250.000 VND), khoanh vùng và nạp lại mất 10 giờ (2.500.000 VND), để lọt tốn 20 giờ xử lý cộng 20.000.000 VND ngân sách giả định phân bổ sai (25.000.000 VND). Đây là ước lượng minh họa chi phí, độc lập với số hụt trên lô tuần 48.
+- Steward kiểm bằng chứng từng dòng và SQL do `caseco-dq-rule` nháp. Owner duyệt phạm vi, ngưỡng, SLA và hành động. Với `caseco-dq-incident`, nhóm xác minh từng dữ kiện trước khi ghi nguyên nhân gốc hoặc đổi trạng thái.
+- Dự kiến rà ngưỡng mỗi tháng và sau khi đổi schema, đơn vị, khuyến mãi hoặc logic báo cáo. Dùng lô sạch và lô có lỗi để kiểm báo động giả và khả năng phát hiện trước khi phê duyệt.
 
-> Thay dòng "Điền ở Ngày 4." bằng các ý dưới đây, mỗi ý một gạch đầu dòng, không để lại "…":
->
-> - Owner chương trình chất lượng dữ liệu (chức danh): <một chức danh, không phải đơn vị hay Data Engineering>
-> - CDE trọng yếu và số quy tắc của mỗi CDE: <từ capstone/chat-luong/quy-tac-cde.md>
-> - Mức sự cố 1/2/3 và SLA khoanh vùng: <từ capstone/chat-luong/sla.csv>
-> - Quy tắc nào chặn pipeline, quy tắc nào chỉ cảnh báo, và vì sao: <...>
-> - Lineage cột và thay đổi nguồn nguy hiểm nhất: <link capstone/chat-luong/lineage-cot.md>
-> - Hợp đồng với bên cung cấp: số ngày báo trước khi đổi kiểu hoặc đơn vị: <...>
-> - Chi phí một lỗi theo quy tắc 1-10-100 (phòng ngừa, sửa, để lọt): <một ví dụ của CaseCo>
-> - Kết quả do trợ lý AI nháp được duyệt thế nào (skill caseco-dq-rule, caseco-dq-incident): <...>
-> - Nhịp rà quy tắc và ngưỡng: <...>
+**Đối chiếu Checkpoint 1:** [Checkpoint 1 Bàn 1](https://github.com/congcoderht/K5-L3-Track5-Day05-Ban1-SecurityLifecycle/blob/ef40ea9b62ed663a43da6782a9f00a388c56efa8/capstone/checkpoint-1.md) đã nộp tham chiếu bộ Day 04 khác (14 quy tắc, 21 cạnh; Trưởng khối Vận hành là owner chương trình; Trưởng khối Tài chính sở hữu CDE giá cước). Bản Day 04 cá nhân dùng tại đây có 15 quy tắc, 26 cạnh; Chủ tịch hội đồng dữ liệu là owner chương trình đề xuất, Trưởng khối Vận hành sở hữu CDE giá cước. RACI giao Trưởng khối Vận hành quyết định hệ số cước, Catalog giao sở hữu bảng chuyến đi, trong khi phân loại Day 05 giao trường giá cước cho Trưởng khối Tài chính. Chưa thống nhất owner cấp trường và phiên bản bộ quy tắc; hai owner cần xác nhận phạm vi và Hội đồng chốt phiên bản trước khi áp dụng. Không coi bản nháp ngưỡng/SLA là đã phê duyệt. Bằng chứng Checkpoint 1 cũ vẫn được bảo toàn. [Nguồn Charter Day 04 cá nhân](https://github.com/thangdktd/K5-L3-Track5-Day04-NguyenHongThang-DataQuality/blob/ae7ccf3c6573161c58f98fc83a644be955b60f8c/capstone/van-hanh/charter-v0.md).
 
 ## Phân loại, truy cập và vòng đời
 
-Điền ở Ngày 5.
-
-> Thay dòng "Điền ở Ngày 5." bằng các ý dưới đây, mỗi ý một gạch đầu dòng, không để lại "…":
->
-> - Bốn lớp dữ liệu của CaseCo và quy tắc xử lý tối thiểu của mỗi lớp (lưu, truyền, chia sẻ, dán vào công cụ AI): <...>
-> - Cách lớp nội bộ khớp với phân loại pháp lý (dữ liệu cá nhân cơ bản, nhạy cảm; dữ liệu quan trọng, cốt lõi): <...>
-> - Ai duyệt phân loại một trường mới, và trong bao lâu: <...>
-> - Mô hình truy cập (RBAC, ABAC hay kết hợp) và một ví dụ điều kiện ABAC: <link ngay-05/ma-tran-truy-cap.csv>
-> - Ai duyệt cấp quyền vào dữ liệu Hạn chế, và nhịp rà quyền: <...>
-> - Kỹ thuật bảo vệ cho từng lớp khi lưu, khi hiển thị, khi đưa sang phân tích: <...>
-> - Khóa token và khóa mã hóa do ai giữ, ở đâu: <...>
-> - Lịch lưu giữ, người ký lệnh xóa, cách lưu bằng chứng xóa, và ai được đặt hoặc gỡ lệnh giữ pháp lý: <link ngay-05/lich-luu-giu.csv>
-> - Một câu hỏi về căn cứ pháp lý đã gửi Pháp chế và đang chờ trả lời: <...>
+- **Bốn lớp dữ liệu.** Công khai dùng kênh công bố đã duyệt và được phép dùng với AI công cộng. Nội bộ lưu trên kho công ty, truyền qua kênh xác thực và chia sẻ cho nhân sự có nhiệm vụ. Mật lưu và truyền mã hóa, chia sẻ theo mục đích đã duyệt. Hạn chế lưu ở vùng kiểm soát chặt, truyền mã hóa, cấp theo hồ sơ và ghi nhật ký. Dữ liệu Nội bộ, Mật và Hạn chế chỉ dùng với công cụ AI đã được phê duyệt phù hợp cho lớp đó.
+- **Đối chiếu pháp lý.** Dữ liệu cá nhân cơ bản được xếp theo rủi ro, ví dụ số căn cước xếp Hạn chế do hậu quả lạm dụng. Dữ liệu cá nhân nhạy cảm trong lab xếp Hạn chế. Khi một tập có dấu hiệu thuộc danh mục dữ liệu quan trọng hoặc cốt lõi, áp dụng biện pháp Hạn chế trong khi Pháp chế đối chiếu danh mục. [Nghị định 356/2025/NĐ-CP, Điều 3 và 4](https://vanban.chinhphu.vn/?docid=216387&pageid=27160) · [Quyết định 20/2025/QĐ-TTg](https://vanban.chinhphu.vn/?classid=1&docid=214354&orggroupid=3&pageid=27160)
+- **Duyệt trường mới.** Steward đề xuất lớp và căn cứ. Owner nghiệp vụ duyệt trong 5 ngày làm việc sau khi nhận đủ thông tin, tham vấn Pháp chế và người phụ trách bảo vệ dữ liệu cá nhân nếu có dữ liệu cá nhân. Trường chưa duyệt chỉ dùng trong môi trường hạn chế để thẩm định.
+- **Mô hình truy cập.** RBAC cấp mức quyền theo vai trò và lớp. ABAC kiểm tra mục đích, ticket và ca. Ví dụ quyền xem ảnh căn cước chỉ có hiệu lực trên hồ sơ được giao trong ca để duyệt hồ sơ. [Ma trận truy cập](https://github.com/congcoderht/K5-L3-Track5-Day05-Ban1-SecurityLifecycle/blob/ef40ea9b62ed663a43da6782a9f00a388c56efa8/ngay-05/ma-tran-truy-cap.csv)
+- **Quyền Hạn chế.** Owner duyệt phạm vi và thời hạn, tham vấn người phụ trách bảo vệ dữ liệu cá nhân khi cần. Quản trị viên IAM cấp quyền và ghi nhật ký. Rà quyền hằng tháng và thu hồi khi hết ticket, đổi vai trò hoặc nghỉ việc.
+- **Bảo vệ khi lưu, hiển thị và phân tích.** Công khai dùng kho xuất bản và giao diện đã duyệt. Nội bộ dùng kho xác thực, giao diện theo vai trò và bản tổng hợp cho phân tích. Mật mã hóa khi lưu, che theo người nhận khi hiển thị và chỉ token hóa trường cần nối. Hạn chế dùng khóa mã hóa riêng, giới hạn trường hiển thị theo ticket và đưa vào phân tích dưới dạng tổng hợp đã kiểm tra nguy cơ tái nhận diện.
+- **Quản lý khóa.** An toàn thông tin quản lý khóa HMAC và khóa mã hóa độc lập trong kho bí mật và KMS. Tài khoản dịch vụ chỉ được sử dụng khóa theo mục đích. Người nhận bản xuất không truy cập khóa.
+- **Lịch lưu và giữ pháp lý.** Owner ký lệnh xóa sau khi Pháp chế xác nhận không còn nghĩa vụ giữ. Custodian thi hành và đưa biên bản cùng kết quả xử lý bản sao lưu vào kho kiểm toán. Trưởng ban Pháp chế hoặc người được ủy quyền đặt và gỡ lệnh giữ bằng văn bản. [Lịch lưu giữ](https://github.com/congcoderht/K5-L3-Track5-Day05-Ban1-SecurityLifecycle/blob/ef40ea9b62ed663a43da6782a9f00a388c56efa8/ngay-05/lich-luu-giu.csv)
+- **Câu hỏi dự thảo cho Pháp chế.** Khi điểm GPS từ app trở thành chứng cứ, CaseCo có thể trích và giữ riêng đoạn liên quan rồi xóa bản thô còn lại theo lịch 3 tháng không? Cần xác nhận trước khi vận hành lịch xóa.
+- **Bằng chứng phân loại và lịch lưu.** [Bảng 20 trường](https://github.com/congcoderht/K5-L3-Track5-Day05-Ban1-SecurityLifecycle/blob/ef40ea9b62ed663a43da6782a9f00a388c56efa8/ngay-05/phan-loai-truong.csv); [10 tập có lịch lưu](https://github.com/congcoderht/K5-L3-Track5-Day05-Ban1-SecurityLifecycle/blob/ef40ea9b62ed663a43da6782a9f00a388c56efa8/ngay-05/lich-luu-giu.csv). Các thời hạn mô phỏng gồm ảnh CCCD 12 tháng, ảnh khuôn mặt 6 tháng, chat 24 tháng, chứng từ thanh toán 120 tháng, chuyến đi 36 tháng, GPS thô 3 tháng, GSHT 12 tháng, ghi âm 6 tháng, hình ảnh lái xe 3 tháng, log đăng nhập 12 tháng. Mốc tính trong bảng là cuối năm tạo; điều kiện pháp lý và lệnh giữ phải được kiểm tra trước khi xóa. Lịch đề xuất FaceCheck trong Day 06 áp dụng theo mục đích mới, không tự động thay thế lịch Day 05.
 
 ## Bảo vệ dữ liệu cá nhân
 
