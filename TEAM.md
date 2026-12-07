@@ -11,7 +11,7 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 | STT | Tên GitHub | Họ và tên | MSSV | Phân công |
 |---:|---|---|---|---|
 | 1 | VOX304 | | | Issue #2: Chu trình 2 — bản đồ mục đích (`ngay-06/ban-do-muc-dich.csv`), kiểm tra 8 yêu cầu chủ thể (`scripts/kiem_yeu_cau.py`, bằng chứng `Y02`); Issue #8: Capstone — bản nháp DPIA (`capstone/dpia-nhap.md`) và mục Bảo vệ dữ liệu cá nhân trong `capstone/van-hanh/charter-v0.md` |
-| 2 | thangdktd | | | Issue #1 (đã xong): Chu trình 1 — cơ sở pháp lý (`ngay-06/co-so-phap-ly.csv`) và 4 màn hình đồng ý (`ngay-06/dong-y.csv`); Issue #5: Lab 6 DPIA mục đích và căn cứ (`ngay-06/muc-dich.csv`); Issue #9: tổng hợp `ngay-06/lab-6.md` và chạy `labkit` / `labkit --capstone` kiểm tra bài nộp |
+| 2 | thangdktd |Nguyễn Hồng Thắng |2A202603829 | Issue #1 : Chu trình 1 — cơ sở pháp lý (`ngay-06/co-so-phap-ly.csv`) và 4 màn hình đồng ý (`ngay-06/dong-y.csv`); Issue #5: Lab 6 DPIA mục đích và căn cứ (`ngay-06/muc-dich.csv`); Issue #9: tổng hợp `ngay-06/lab-6.md` và chạy `labkit` / `labkit --capstone` kiểm tra bài nộp |
 | 3 | congcoderht | | | Issue #3: Chu trình 3 — công bố bảng 3-ẩn danh (`ngay-06/khai-quat.json`, `scripts/kiem_an_danh.py`); Issue #6: Lab 6 DPIA rủi ro và biện pháp giảm thiểu (`ngay-06/rui-ro.csv`) |
 | 4 | dpduc313 | | | Issue #4 (phụ trách dự kiến): Lab 6 DPIA luồng dữ liệu FaceCheck và SafeScore (`ngay-06/luong-du-lieu.csv`), đối chiếu đặc tả với `du-lieu/sdk-thu-thap.csv` và bàn giao sơ đồ luồng |
 | 5 | vinhnk2753-blip | | | Issue #7: Lab 6 DPIA tổng hợp và chốt báo cáo (`ngay-06/dpia.md`), đối chiếu luồng/mục đích/rủi ro, chạy `scripts/kiem_dpia.py` và bàn giao kết quả cùng `ket-qua/dpia-tom-tat.md`; hoàn thiện `TEAM.md` |
